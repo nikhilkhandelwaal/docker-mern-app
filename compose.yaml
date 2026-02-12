@@ -1,0 +1,26 @@
+services:
+  mongo:
+    image: mongo
+    container_name: mymongo
+    ports:
+      - 27018:27017
+    volumes:
+      - mymongodata:/data/db
+  server:
+    container_name: myserver
+    ports:
+      - 3000:3000
+    build: /server
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/dummy
+  client:
+    container_name: myclient
+    ports:
+      - 5173:5173
+    build: /client
+    depends_on:
+      - server
+volumes:
+  mymongodata:
